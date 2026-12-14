@@ -109,4 +109,6 @@ export function getSiteUrl() {
     // shouldn't be an issue, but playing it safe here
     url = url.replace(new RegExp(lastUrlSegment.replaceAll(".", "\.") + "$"), "");
   }
+
+  return url;
 }
