@@ -110,5 +110,5 @@ export function getSiteUrl() {
     url = url.replace(new RegExp(lastUrlSegment.replaceAll(".", "\.") + "$"), "");
   }
 
-  return url;
+  return url + "/";
 }

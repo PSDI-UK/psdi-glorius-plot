@@ -3219,7 +3219,7 @@ $(document).ready(function () {
   // WARNING: Anything which relies on Path2D should wait for this to finish before running
   const backupPath2D = Path2D;
   Path2D = null;
-  loadScript(getSiteUrl() + "/static/js/packages/chart.umd.js")
+  loadScript(getSiteUrl() + "static/js/packages/chart.umd.js")
     .finally(() => {
       Path2D = backupPath2D;
       enableAutoUpdates();

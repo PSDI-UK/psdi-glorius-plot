@@ -50,7 +50,7 @@ window.MathJax = {
   },
   loader: {
     paths: {
-      fonts: getSiteUrl() + "/static/js/packages",
+      fonts: getSiteUrl() + "static/js/packages",
     }
   }
 }
