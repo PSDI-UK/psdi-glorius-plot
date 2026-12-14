@@ -31,5 +31,3 @@ node_modules/
 # Build files for the web app
 
 psdi_glorius_plot/static/js/glorius.js
-psdi_glorius_plot/static/js/packages/
-psdi_glorius_plot/static/css/packages/
