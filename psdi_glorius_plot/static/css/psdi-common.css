@@ -23,8 +23,8 @@
   /* Font */
   --ifm-font-size-base     : 1rem;
   --ifm-line-height-base   : 1.5;
-  --ifm-font-family-base   : Lato, Helvetica, Verdana, Arial, Lucida, sans-serif;
-  --ifm-heading-font-family: Oswald, Helvetica, Verdana, Arial, Lucida, sans-serif;
+  --ifm-font-family-base   : Lato, 'Lato Fallback', Helvetica, Verdana, Arial, Lucida, sans-serif;
+  --ifm-heading-font-family: Oswald, 'Oswald Fallback', Helvetica, Verdana, Arial, Lucida, sans-serif;
   --ifm-font-weight-base   : normal;
   --ifm-letter-spacing-base: normal;
 
@@ -396,6 +396,23 @@ body {
   left      : 0;
   background: var(--ifm-background-color);
   z-index   : 99999;
+}
+
+.fading {
+  pointer-events: none;
+  animation     : fade-out 1s;
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+    display: block;
+  }
+
+  100% {
+    opacity: 0;
+    display: none;
+  }
 }
 
 input[type="radio"]:hover {

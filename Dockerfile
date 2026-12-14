@@ -29,11 +29,25 @@ FROM python:3.14-slim-bookworm
 RUN apt update
 RUN apt-get -y install libxrender1 libxext6 git
 
+# Install Node
+ENV NODE_VERSION=16.13.0
+RUN apt install -y curl
+RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+ENV NVM_DIR=/root/.nvm
+RUN . "$NVM_DIR/nvm.sh" && nvm install ${NODE_VERSION}
+RUN . "$NVM_DIR/nvm.sh" && nvm use v${NODE_VERSION}
+RUN . "$NVM_DIR/nvm.sh" && nvm alias default v${NODE_VERSION}
+ENV PATH="/root/.nvm/versions/node/v${NODE_VERSION}/bin/:${PATH}"
+RUN node --version
+RUN npm --version
+
 # Install Python packages (including openbabel-wheel)
 RUN pip install --upgrade pip
 
 WORKDIR /app
 COPY psdi_glorius_plot /app/psdi_glorius_plot
+COPY scripts/build_js.py /app/scripts/build_js.py
+COPY scripts/copy_packages.sh /app/scripts/copy_packages.sh
 COPY CHANGELOG.md CONTRIBUTING.md LICENSE pyproject.toml README.md /app/
 
 ENV SETUPTOOLS_SCM_PRETEND_VERSION="1.0.0"
