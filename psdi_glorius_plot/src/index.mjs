@@ -10,7 +10,7 @@ const JSZip = require("jszip");
 import { initDirtyForms, cleanDirtyForms, checkIsDirty } from "./dirty-forms.mjs";
 import { mixHexes } from "./color-mixing.mjs"
 import { exportImage, loadObject, makeCsv, saveBlob, saveObject, saveText } from "./io.mjs"
-import { clamp, forenameToInitials, getWebKitMode, surnameToCapitalized } from "./utility.mjs"
+import { clamp, forenameToInitials, getSiteUrl, getWebKitMode, surnameToCapitalized } from "./utility.mjs"
 import {
   addQuillEditor, getQuillEditor, getQuillEditorHTML, setQuillEditor, removeQuillEditor, updateQuillContents,
   disableQuillToolbar, enableQuillEvents, removeGlobalTags, cleanTags, stripTags, waitForMathJax, drawFormatted,
@@ -3219,7 +3219,7 @@ $(document).ready(function () {
   // WARNING: Anything which relies on Path2D should wait for this to finish before running
   const backupPath2D = Path2D;
   Path2D = null;
-  loadScript("/static/js/packages/chart.umd.js")
+  loadScript(getSiteUrl() + "/static/js/packages/chart.umd.js")
     .finally(() => {
       Path2D = backupPath2D;
       enableAutoUpdates();
