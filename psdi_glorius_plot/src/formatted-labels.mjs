@@ -6,6 +6,7 @@
 
 import { LRUCache } from 'lru-cache';
 import Quill from 'quill';
+import { getSiteUrl } from './utility.mjs';
 
 const htmlToSvgCache = new LRUCache({ max: 20 });
 
@@ -33,10 +34,10 @@ const dQuillEditors = {};
 window.MathJax = {
   svg: {
     blacker: 1,
-    fontCache: 'local', // Use a local fontCache to ensure generated SVGs will work as standalone
+    fontCache: "local", // Use a local fontCache to ensure generated SVGs will work as standalone
   },
   output: {
-    font: 'mathjax-fira'
+    font: "mathjax-fira"
   },
   options: {
     menuOptions: {
@@ -49,7 +50,7 @@ window.MathJax = {
   },
   loader: {
     paths: {
-      fonts: '/static/js/packages',
+      fonts: getSiteUrl() + "/static/js/packages",
     }
   }
 }
